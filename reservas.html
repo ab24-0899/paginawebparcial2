@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Formulario de reservas y contacto del Hotel Brisa Caribe en Punta Cana, República Dominicana.">
+	<meta name="keywords" content="reservas, contacto, hotel, Punta Cana, correo, teléfono, mapa">
+	<meta name="author" content="Equipo Hotel Brisa Caribe">
+	<title>Hotel Brisa Caribe | Reservas</title>
+	<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+	<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+	<nav class="navbar navbar-expand-lg navbar-dark site-navbar sticky-top">
+		<div class="container">
+			<a class="navbar-brand logo-text" href="index.html"><span class="brand-mark"><i class="bi bi-sunrise-fill"></i></span>Hotel Brisa Caribe</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir navegación">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="menuPrincipal">
+				<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+					<li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+					<li class="nav-item"><a class="nav-link" href="habitaciones.html">Habitaciones</a></li>
+					<li class="nav-item"><a class="nav-link active" aria-current="page" href="reservas.html">Reservas</a></li>
+					<li class="nav-item"><a class="nav-link" href="articulos.html">Artículos</a></li>
+					<li class="nav-item"><a class="nav-link" href="politicas.html">Políticas</a></li>
+				</ul>
+				<button id="darkModeToggle" class="btn btn-outline-light btn-sm ms-lg-3" type="button" aria-pressed="false">
+					<i class="bi bi-moon-stars-fill"></i> <span class="d-none d-md-inline">Modo oscuro</span>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<header class="page-header">
+		<div class="container">
+			<p class="section-kicker text-white mb-2">Planifica tu estadía</p>
+			<h1>Reservas y Contacto</h1>
+			<p class="lead mb-0">Completa el formulario y nuestro equipo confirmará la disponibilidad.</p>
+		</div>
+	</header>
+
+	<main class="section-padding reservation-section">
+		<div class="container">
+			<div class="row g-4 align-items-start">
+				<div class="col-lg-7">
+					<div class="form-card">
+						<p class="section-kicker mb-2">Solicitud de reserva</p>
+						<h2 class="section-title h3 mb-3">Cuéntanos los detalles de tu estadía</h2>
+						<div id="alertaReserva" class="alert alert-success d-none" role="alert">
+							<i class="bi bi-check-circle-fill me-2"></i>Solicitud enviada correctamente. Te contactaremos pronto.
+						</div>
+
+						<form id="reservaForm" class="needs-validation" novalidate>
+							<div class="row g-3">
+								<div class="col-md-6">
+									<label for="nombre" class="form-label">Nombre completo</label>
+									<input type="text" class="form-control form-control-lg" id="nombre" name="nombre" required>
+									<div class="invalid-feedback">Escribe tu nombre completo.</div>
+								</div>
+								<div class="col-md-6">
+									<label for="correo" class="form-label">Correo electrónico</label>
+									<input type="email" class="form-control form-control-lg" id="correo" name="correo" required>
+									<div class="invalid-feedback">Escribe un correo válido.</div>
+								</div>
+								<div class="col-md-6">
+									<label for="telefono" class="form-label">Teléfono</label>
+									<input type="tel" class="form-control form-control-lg" id="telefono" name="telefono" required>
+									<div class="invalid-feedback">Escribe un teléfono de contacto.</div>
+								</div>
+								<div class="col-md-6">
+									<label for="habitacion" class="form-label">Tipo de habitación</label>
+									<select class="form-select form-select-lg" id="habitacion" name="habitacion" required>
+										<option value="">Selecciona una opción</option>
+										<option>Habitación Estándar</option>
+										<option>Habitación Deluxe</option>
+										<option>Suite Familiar</option>
+										<option>Suite Presidencial</option>
+									</select>
+									<div class="invalid-feedback">Selecciona un tipo de habitación.</div>
+								</div>
+								<div class="col-md-6">
+									<label for="entrada" class="form-label">Fecha de entrada</label>
+									<input type="date" class="form-control form-control-lg" id="entrada" name="entrada" required>
+									<div class="invalid-feedback">Selecciona una fecha de entrada.</div>
+								</div>
+								<div class="col-md-6">
+									<label for="salida" class="form-label">Fecha de salida</label>
+									<input type="date" class="form-control form-control-lg" id="salida" name="salida" required>
+									<div class="invalid-feedback">Selecciona una fecha de salida.</div>
+								</div>
+								<div class="col-md-6">
+									<label for="personas" class="form-label">Número de personas</label>
+									<input type="number" class="form-control form-control-lg" id="personas" name="personas" min="1" max="8" required>
+									<div class="invalid-feedback">Indica cuántas personas viajarán.</div>
+								</div>
+								<div class="col-12">
+									<label for="mensaje" class="form-label">Mensaje adicional</label>
+									<textarea class="form-control" id="mensaje" name="mensaje" rows="5" placeholder="Solicitudes especiales, hora aproximada de llegada o preferencias"></textarea>
+								</div>
+								<div class="col-12 d-flex flex-column flex-sm-row gap-3">
+									<button type="submit" class="btn btn-brand btn-lg"><i class="bi bi-send-fill me-2"></i>Enviar Reserva</button>
+									<a class="btn btn-outline-brand btn-lg" href="mailto:reservas@brisacaribe.com?subject=Solicitud%20de%20reserva%20Hotel%20Brisa%20Caribe"><i class="bi bi-envelope-fill me-2"></i>Enviar correo</a>
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+
+				<div class="col-lg-5">
+					<div class="contact-card mb-4">
+						<h2 class="h4 section-title">Datos de contacto</h2>
+						<p class="mb-3">Estamos disponibles para responder dudas sobre habitaciones, fechas y servicios especiales.</p>
+						<div class="contact-item">
+							<i class="bi bi-geo-alt-fill"></i>
+							<div>
+								<strong>Dirección</strong>
+								<p class="mb-0">Av. Costa Azul #25, Punta Cana, República Dominicana</p>
+							</div>
+						</div>
+						<div class="contact-item">
+							<i class="bi bi-telephone-fill"></i>
+							<div>
+								<strong>Teléfono</strong>
+								<p class="mb-0">(809) 555-2026</p>
+							</div>
+						</div>
+						<div class="contact-item mb-0">
+							<i class="bi bi-envelope-fill"></i>
+							<div>
+								<strong>Correo</strong>
+								<p class="mb-0">reservas@brisacaribe.com</p>
+							</div>
+						</div>
+					</div>
+					<div class="map-card">
+						<div class="ratio ratio-4x3">
+							<iframe class="responsive-media map-frame" src="https://www.google.com/maps?q=Av.%20Costa%20Azul%20%2325%2C%20Punta%20Cana%2C%20Rep%C3%BAblica%20Dominicana&output=embed" title="Mapa de ubicación del Hotel Brisa Caribe" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<div class="modal fade" id="reservaModal" tabindex="-1" aria-labelledby="reservaModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h2 class="modal-title h5" id="reservaModalLabel">Solicitud enviada</h2>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+				<div class="modal-body">
+					Tu solicitud de reserva fue enviada correctamente. En breve recibirás respuesta desde reservas@brisacaribe.com.
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-brand" data-bs-dismiss="modal">Aceptar</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<footer class="footer pt-5 pb-4">
+		<div class="container">
+			<div class="row g-4">
+				<div class="col-lg-4">
+					<h2 class="h4"><span class="brand-mark"><i class="bi bi-sunrise-fill"></i></span>Hotel Brisa Caribe</h2>
+					<p>Tu descanso frente al mar Caribe, con atención cálida y espacios diseñados para relajarte.</p>
+				</div>
+				<div class="col-sm-6 col-lg-2">
+					<h3 class="h6 text-uppercase">Menú</h3>
+					<ul class="list-unstyled">
+						<li><a href="index.html">Inicio</a></li>
+						<li><a href="habitaciones.html">Habitaciones</a></li>
+						<li><a href="reservas.html">Reservas</a></li>
+						<li><a href="articulos.html">Artículos</a></li>
+						<li><a href="politicas.html">Políticas</a></li>
+					</ul>
+				</div>
+				<div class="col-sm-6 col-lg-3">
+					<h3 class="h6 text-uppercase">Contacto</h3>
+					<p class="mb-1">Av. Costa Azul #25, Punta Cana</p>
+					<p class="mb-1">(809) 555-2026</p>
+					<p class="mb-0">reservas@brisacaribe.com</p>
+				</div>
+				<div class="col-lg-3">
+					<h3 class="h6 text-uppercase">Redes sociales</h3>
+					<a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+					<a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+					<a class="social-link" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+				</div>
+			</div>
+			<hr class="border-light opacity-25 my-4">
+			<p class="mb-0 text-center">&copy; <span id="year">2026</span> Hotel Brisa Caribe. Proyecto académico de Programación Web.</p>
+		</div>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="js/script.js"></script>
+</body>
+</html>
